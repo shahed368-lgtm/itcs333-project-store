@@ -72,4 +72,4 @@ if ($rest === 'me' && $method === 'GET') {
     out(200, ['id' => (int)$u['id'], 'username' => $u['username'], 'is_admin' => (int)$u['is_admin']]);
 }
 
-send_error(501, 'NOT_IMPLEMENTED', ['module' => 'm1_auth', 'rest' => $rest]);
+send_error(501, 'NOT_IMPLEMENTED', ['module' => 'm1_auth', 'rest' => $rest, 'method' => $method]);
