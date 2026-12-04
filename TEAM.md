@@ -5,12 +5,12 @@
 |---|---|---|
 | 20XXXXXX |  | m1_auth |
 | 20XXXXXX |  | m2_catalog |
-| 20XXXXXX |  | m3_cart |
+| 202202092 | Nooran Nashwan | m3_cart |
 | 20XXXXXX |  | m4_orders |
 | 20XXXXXX |  | m5_admin |
 
 ## Weekly contribution log (optional)
-| Week | Student | What I did (module, files, PRs) |
+| 13 | Nooran Nashwan | Implemented m3_cart backend and frontend, passed all 4 contract tests (18 assertions), and completed browser testing and graceful degradation testing. |
 |---|---|---|
 | 4 |  |  |
 | 6 |  |  |
