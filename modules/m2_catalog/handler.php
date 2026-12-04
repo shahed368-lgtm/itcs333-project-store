@@ -45,4 +45,26 @@ if (preg_match('#^products/(\d+)$#', $rest, $matches)) {
     send_json(200, format_product($row));
 }
 
+if ($rest === 'products') {
+    $sql = 'SELECT id, category_id, name, price, stock FROM products WHERE 1 = 1';
+    $params = [];
+
+    if (isset($_GET['category_id']) && $_GET['category_id'] !== '') {
+        $sql .= ' AND category_id = ?';
+        $params[] = (int) $_GET['category_id'];
+    }
+
+    if (isset($_GET['q']) && is_string($_GET['q']) && $_GET['q'] !== '') {
+        $sql .= ' AND LOWER(name) LIKE LOWER(?)';
+        $params[] = '%' . $_GET['q'] . '%';
+    }
+
+    $sql .= ' ORDER BY id';
+
+    $stmt = db()->prepare($sql);
+    $stmt->execute($params);
+
+    send_json(200, ['data' => array_map('format_product', $stmt->fetchAll())]);
+}
+
 send_error(404, 'NOT_FOUND');
