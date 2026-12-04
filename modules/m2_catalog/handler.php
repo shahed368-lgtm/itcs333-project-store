@@ -1,15 +1,25 @@
 <?php
 declare(strict_types=1);
 
-/**
- * ITCS333 Project starter — m2_catalog handler (module under construction).
- * Implement the endpoints in contracts/ for your module.
- * The routing context is in $GLOBALS['__route'] ('area', 'rest', 'uri').
- * Use db() from src/db.php and the helpers in src/http.php.
- */
+$rest = trim($GLOBALS['__route']['rest'] ?? '', '/');
 
-$rest = $GLOBALS['__route']['rest'] ?? '';
+if (http_method() !== 'GET') {
+    send_error(405, 'METHOD_NOT_ALLOWED');
+}
 
-// TODO: implement your module's endpoints here (see contracts/).
+if ($rest === 'categories') {
+    $stmt = db()->prepare('SELECT id, name FROM categories ORDER BY id');
+    $stmt->execute();
 
-send_error(501, 'NOT_IMPLEMENTED', ['module' => 'm2_catalog', 'rest' => $rest]);
+    $categories = [];
+    foreach ($stmt->fetchAll() as $row) {
+        $categories[] = [
+            'id'   => (int) $row['id'],
+            'name' => (string) $row['name'],
+        ];
+    }
+
+    send_json(200, ['data' => $categories]);
+}
+
+send_error(404, 'NOT_FOUND');
