@@ -130,3 +130,23 @@ if ($method === 'PATCH' && preg_match('#^/(\d+)$#', $rest, $matches)) {
         'subtotal' => round($item['price'] * $qty, 2)
     ]);
 }
+// DELETE: Remove a product from the cart
+if ($method === 'DELETE' && preg_match('#^/(\d+)$#', $rest, $matches)) {
+    $id = (int) $matches[1];
+
+    $stmt = $pdo->prepare(
+        'DELETE FROM cart_items
+         WHERE id = ? AND user_id = ?'
+    );
+
+    $stmt->execute([$id, $user_id]);
+
+    if ($stmt->rowCount() === 0) {
+        send_error(404, 'NOT_FOUND');
+    }
+
+    send_json(200, ['deleted' => true]);
+}
+
+// Handle unknown requests
+send_error(404, 'NOT_FOUND');
