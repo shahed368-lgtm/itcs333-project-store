@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account - Campus Marketplace</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
+    main { padding: 24px; max-width: 700px; }
+    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
+      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
+    .box { border: 1px solid #ccc; border-radius: 6px; padding: 12px; margin-bottom: 16px; }
+    input { display: block; margin: 6px 0; padding: 6px; width: 220px; }
+    button { padding: 6px 12px; margin-right: 6px; }
+    pre { background: #f4f4f4; padding: 10px; border-radius: 4px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Campus Marketplace</h1>
+    <nav><a href="../index.html">Home</a></nav>
+  </header>
+  <main>
+    <div id="error-banner" class="error-banner" role="alert"></div>
+
+    <p id="status">Checking login status...</p>
+
+    <div class="box">
+      <h2>Register</h2>
+      <input id="reg-user" placeholder="Username">
+      <input id="reg-pass" type="password" placeholder="Password">
+      <button id="btn-register">Register</button>
+    </div>
+
+    <div class="box">
+      <h2>Login</h2>
+      <input id="login-user" placeholder="Username">
+      <input id="login-pass" type="password" placeholder="Password">
+      <button id="btn-login">Login</button>
+      <button id="btn-logout">Logout</button>
+      <button id="btn-me">Who am I?</button>
+    </div>
+
+    <h3>Last response</h3>
+    <pre id="result">-</pre>
+  </main>
+
+  <script src="../app.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
