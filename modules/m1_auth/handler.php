@@ -13,7 +13,7 @@ function out(int $status, array $data): void {
     exit;
 }
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) session_start();
 
 if ($rest === 'register' && $method === 'POST') {
     $user  = trim((string)($in['username'] ?? ''));
