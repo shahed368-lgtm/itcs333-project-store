@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 
-$rest = $GLOBALS['__route']['rest'] ?? '';
 $rest   = basename(trim((string)($GLOBALS['__route']['rest'] ?? ''), '/'));
 $method = $_SERVER['REQUEST_METHOD'];
 $in     = json_decode(file_get_contents('php://input'), true) ?: [];
